@@ -1,0 +1,35 @@
+---
+title: 'Dagster, dbt & duckdb'
+date: '2026-11-18'
+description: 'My data engineering role's first task'
+tags:
+  - Drafts
+draft: true
+---
+
+This blog will include everything I have worked on for my duration at jyaba for the first task that I have received down to the smallest details.
+
+# Day 1: November 17, 2026
+## Data Familarity & Dagster
+
+# Day 2: November 18, 2026
+## Dagster, dbt, duckdb & RAW_FILE_DISCOVERY
+
+## A working example
+
+```python:title=example.py
+def transform(records):
+    return [record for record in records if record.get("active")]
+```
+
+| Stage     | Purpose                |
+| --------- | ---------------------- |
+| Read      | Understand the input   |
+| Transform | Make one useful change |
+| Check     | Verify the result      |
+
+## A checklist
+
+- [ ] Write the article
+- [ ] Preview it locally
+- [ ] Set `draft: false` and deploy
