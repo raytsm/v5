@@ -1,7 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
-const kebabCase = require('lodash/kebabCase');
 const site = require('../src/lib/site');
 const { generateIcons } = require('./generate-icons.cjs');
 const { getBlogPosts } = require('../src/lib/blog.cjs');
@@ -31,24 +29,32 @@ fs.writeFileSync(
   }),
 );
 
-const walk = directory =>
-  fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    const filename = path.join(directory, entry.name);
-    return entry.isDirectory() ? walk(filename) : [filename];
-  });
-const posts = walk(path.join(root, 'content/posts'))
-  .filter(file => file.endsWith('.md'))
-  .map(file => matter.read(file).data);
-const routes = new Set(['/', '/archive/', '/pensieve/', '/pensieve/tags/', '/blog/']);
-for (const post of posts) {
-  routes.add(`${post.slug.replace(/\/$/, '')}/`);
-  for (const tag of post.tags || []) routes.add(`/pensieve/tags/${kebabCase(tag)}/`);
-}
-for (const post of getBlogPosts()) routes.add(post.url);
-const urls = [...routes].map(route => `<url><loc>${site.siteUrl}${route}</loc></url>`).join('');
+const escapeXml = value =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+const routes = new Map([
+  ['/', null],
+  ['/archive/', null],
+  ['/blog/', null],
+]);
+for (const post of getBlogPosts()) routes.set(post.url, post.date);
+const urls = [...routes]
+  .map(([route, lastmod]) => {
+    const loc = escapeXml(`${site.siteUrl}${route}`);
+    const lastmodXml =
+      typeof lastmod === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(lastmod)
+        ? `<lastmod>${lastmod}</lastmod>`
+        : '';
+    return `  <url>\n    <loc>${loc}</loc>${lastmodXml ? `\n    ${lastmodXml}` : ''}\n  </url>`;
+  })
+  .join('\n');
 fs.writeFileSync(
   path.join(publicDir, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 );
 fs.writeFileSync(
   path.join(publicDir, 'robots.txt'),

@@ -152,9 +152,9 @@ const About = ({ image }) => {
             <p>
               Fast-forward to today, and I’ve had the privilege of working at{' '}
               <a href="https://www.thankadigital.com">a company that makes web and mobile apps</a>,
-              and <a href="https://www.yetinepal.com">another similar company </a> My main focus
-              these days is building data infrastructure from groundup at{' '}
-              <a href="https://pesha.work/">Pesha</a>.
+              and <a href="https://www.yetinepal.com">another similar company</a>. I now work as a
+              Data Engineer at <a href="https://jyaba.com/">Jyaba Tech</a>, where I build reliable
+              data pipelines and infrastructure.
             </p>
 
             {/* <p>

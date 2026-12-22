@@ -32,7 +32,6 @@ With the site running, `npm run test:browser` checks experience tabs, project ex
 - Featured projects: `content/featured/<project>/index.md`
 - Other projects and archive: `content/projects/*.md`
 - Blog posts: `blog/<post>.md` or `blog/<post>/index.md`
-- Original Pensieve content: `content/posts/<post>/index.md`
 - SEO defaults: `src/lib/site.js`
 - Resume, social preview, downloads: `assets/static/`
 
@@ -61,7 +60,7 @@ Open http://localhost:8000/blog/ after running `npm start`. Drafts are visible l
 
 The filename becomes the URL (`my-first-post.md` → `/blog/my-first-post/`). A folder containing `index.md` uses the folder name. The loader supports nested folders, optional custom slugs, relative images, Markdown tables, task lists, and syntax-highlighted code. Invalid metadata and duplicate URLs fail the build with the filename in the error.
 
-See [blog/README.md](blog/README.md) for the full authoring guide. `hello-world.md` is a starter post to replace with your own writing; `drafts/my-next-post.md` is an unpublished example. Existing `/pensieve/` URLs remain available separately.
+See [blog/README.md](blog/README.md) for the full authoring guide. `hello-world.md` is a starter post to replace with your own writing; `drafts/my-next-post.md` is an unpublished example.
 
 `src/lib/content.cjs` loads Markdown directly at build time and on development page requests. There is no GraphQL schema or Gatsby dependency. Restart development after changing server configuration; rebuild production after changing content.
 
