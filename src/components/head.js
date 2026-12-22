@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import site from '@lib/site';
+import config from '@config';
 
 const SiteHead = ({ title, description, image }) => {
   const { asPath } = useRouter();
@@ -11,6 +12,22 @@ const SiteHead = ({ title, description, image }) => {
     description: description || site.description,
     image: `${site.siteUrl}${image || site.image}`,
     url: `${site.siteUrl}${asPath.split(/[?#]/)[0]}`,
+  };
+  const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.person.name,
+    url: site.siteUrl,
+    image: `${site.siteUrl}${site.image}`,
+    jobTitle: site.person.jobTitle,
+    worksFor: {
+      '@type': 'Organization',
+      name: site.person.worksFor.name,
+      url: site.person.worksFor.url,
+    },
+    sameAs: config.socialMedia
+      .filter(profile => profile.name.toLowerCase() !== 'twitter')
+      .map(profile => profile.url),
   };
 
   return (
@@ -32,6 +49,11 @@ const SiteHead = ({ title, description, image }) => {
       <meta name="twitter:description" content={seo.description} key="twitter:description" />
       <meta name="twitter:image" content={seo.image} key="twitter:image" />
       <meta name="google-site-verification" content="DCl7VAf9tcz6eD9gb67NfkNnJ1PKRNcg8qQiwpbx9Lk" />
+      <script
+        id="person-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
     </Head>
   );
 };
