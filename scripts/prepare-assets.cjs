@@ -25,7 +25,7 @@ fs.writeFileSync(
     background_color: '#020c1b',
     theme_color: '#0a192f',
     display: 'minimal-ui',
-    icons: [{ src: '/icon.png?v=honeycomb', sizes: '512x512', type: 'image/png' }],
+    icons: [{ src: '/me.png?v=honeycomb', sizes: '512x512', type: 'image/png' }],
   }),
 );
 

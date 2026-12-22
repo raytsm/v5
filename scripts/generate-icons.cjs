@@ -42,6 +42,10 @@ function toIco(images) {
 async function generateIcons(publicDir) {
   const compact = Buffer.from(logoSvg(true));
   const full = Buffer.from(logoSvg());
+  const me = await sharp(path.join(root, 'src/images/me.jpeg'))
+    .resize(512, 512, { fit: 'cover' })
+    .png()
+    .toBuffer();
   const sizes = [16, 32, 48];
   const images = await Promise.all(
     sizes.map(async size => ({
@@ -57,6 +61,7 @@ async function generateIcons(publicDir) {
       'apple-touch-icon.png',
       await sharp(full).resize(180, 180).png().toBuffer(),
     ],
+    ['public/me.png', 'me.png', me],
     ['src/images/logo.png', 'icon.png', await sharp(full).png().toBuffer()],
   ];
   for (const [source, destination, contents] of files) {
