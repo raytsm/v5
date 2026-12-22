@@ -1,7 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
-const kebabCase = require('lodash/kebabCase');
 const site = require('../src/lib/site');
 const { generateIcons } = require('./generate-icons.cjs');
 const { getBlogPosts } = require('../src/lib/blog.cjs');
@@ -31,14 +29,6 @@ fs.writeFileSync(
   }),
 );
 
-const walk = directory =>
-  fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
-    const filename = path.join(directory, entry.name);
-    return entry.isDirectory() ? walk(filename) : [filename];
-  });
-const posts = walk(path.join(root, 'content/posts'))
-  .filter(file => file.endsWith('.md'))
-  .map(file => matter.read(file).data);
 const escapeXml = value =>
   String(value)
     .replace(/&/g, '&amp;')
@@ -49,17 +39,8 @@ const escapeXml = value =>
 const routes = new Map([
   ['/', null],
   ['/archive/', null],
-  ['/pensieve/', null],
-  ['/pensieve/tags/', null],
   ['/blog/', null],
 ]);
-for (const post of posts) {
-  if (post.draft === true) continue;
-  routes.set(`${post.slug.replace(/\/$/, '')}/`, post.date || null);
-  for (const tag of post.tags || []) {
-    routes.set(`/pensieve/tags/${kebabCase(tag)}/`, null);
-  }
-}
 for (const post of getBlogPosts()) routes.set(post.url, post.date);
 const urls = [...routes]
   .map(([route, lastmod]) => {

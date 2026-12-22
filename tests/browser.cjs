@@ -62,13 +62,6 @@ const { outline, fragments } = require('../src/lib/logo.cjs');
       }
       await page.goto(`${base}/archive/`, { waitUntil: 'domcontentloaded' });
       assert.strictEqual(await page.locator('tbody tr').count(), 40);
-      await page.goto(`${base}/pensieve/`, { waitUntil: 'domcontentloaded' });
-      await page.getByRole('link', { name: 'Dark Mode Toggle', exact: true }).click();
-      await page.waitForURL('**/pensieve/dark-mode-toggle/');
-      await page.waitForFunction(() => document.title === 'Dark Mode Toggle | Roshan Thapa');
-      await page.getByRole('link', { name: '#Theming', exact: true }).click();
-      await page.waitForURL('**/pensieve/tags/theming/');
-      assert((await page.locator('main').innerText()).includes('Dark Mode Toggle'));
       await page.goto(`${base}/blog/`, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.title === 'Blog | Roshan Thapa');
       const previewingDrafts =

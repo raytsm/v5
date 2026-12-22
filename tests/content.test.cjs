@@ -9,7 +9,6 @@ const {
   renderMarkdown,
   getCollection,
   getHomeData,
-  getTagGroups,
 } = require('../src/lib/content.cjs');
 
 test('existing homepage content loads with optional CTA links and responsive images', async () => {
@@ -28,18 +27,6 @@ test('existing homepage content loads with optional CTA links and responsive ima
     );
   }
   assert.ok(data.headshot.width === 500);
-});
-
-test('draft posts keep their direct routes but stay out of the published index', async () => {
-  const all = await getCollection('posts');
-  const published = await getCollection('posts', { publishedOnly: true });
-  assert.ok(all.some(node => node.frontmatter.slug === '/pensieve/markdown-playground'));
-  assert.ok(!published.some(node => node.frontmatter.draft));
-  assert.equal(published.length, 4);
-  assert.ok(!(await getTagGroups()).some(tag => tag.fieldValue === 'Testing'));
-  assert.ok(
-    (await getTagGroups({ includeDrafts: true })).some(tag => tag.fieldValue === 'Testing'),
-  );
 });
 
 test('Markdown preserves raw HTML, code titles, highlighting, and external link attributes', async () => {
