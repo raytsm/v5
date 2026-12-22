@@ -9,7 +9,6 @@ const toHast = require('mdast-util-to-hast');
 const raw = require('hast-util-raw');
 const toHtml = require('hast-util-to-html');
 const highlight = require('./highlight.cjs');
-const kebabCase = require('lodash/kebabCase');
 const { getImage, markdownImage } = require('./images.cjs');
 
 const root = process.cwd();
@@ -75,9 +74,6 @@ async function getCollection(name, { order = 'desc', publishedOnly = false } = {
     const left = String(a.frontmatter.date || '');
     const right = String(b.frontmatter.date || '');
     const dateOrder = (left < right ? -1 : left > right ? 1 : 0) * (order === 'asc' ? 1 : -1);
-    if (!dateOrder && name === 'posts') {
-      return String(b.frontmatter.slug).localeCompare(String(a.frontmatter.slug));
-    }
     return dateOrder;
   });
   return publishedOnly ? sorted.filter(node => node.frontmatter.draft !== true) : sorted;
@@ -100,15 +96,4 @@ async function getHomeData() {
   };
 }
 
-async function getTagGroups({ includeDrafts = false } = {}) {
-  const posts = await getCollection('posts', { publishedOnly: !includeDrafts });
-  const counts = new Map();
-  posts.forEach(node =>
-    (node.frontmatter.tags || []).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)),
-  );
-  return [...counts]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([fieldValue, totalCount]) => ({ fieldValue, totalCount, slug: kebabCase(fieldValue) }));
-}
-
-module.exports = { renderMarkdown, getCollection, getHomeData, getTagGroups, edges };
+module.exports = { renderMarkdown, getCollection, getHomeData, edges };

@@ -13,8 +13,6 @@ const version = crypto.createHash('sha256').update(buildId).digest('hex').slice(
 const urls = [
   '/',
   '/archive/',
-  '/pensieve/',
-  '/pensieve/tags/',
   '/blog/',
   ...walk(path.join(root, '.next/static')).map(
     file =>

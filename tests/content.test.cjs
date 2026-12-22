@@ -9,12 +9,12 @@ const {
   renderMarkdown,
   getCollection,
   getHomeData,
-  getTagGroups,
 } = require('../src/lib/content.cjs');
 
 test('existing homepage content loads with optional CTA links and responsive images', async () => {
   const data = await getHomeData();
-  assert.equal(data.jobs.edges.length, 3);
+  assert.equal(data.jobs.edges.length, 4);
+  assert.equal(data.jobs.edges[0].node.frontmatter.company, 'Jyaba Tech');
   assert.deepEqual(
     data.featured.edges.map(({ node }) => node.frontmatter.title),
     ['Magar Kura', 'Pesha.work'],
@@ -28,18 +28,6 @@ test('existing homepage content loads with optional CTA links and responsive ima
     );
   }
   assert.ok(data.headshot.width === 500);
-});
-
-test('draft posts keep their direct routes but stay out of the published index', async () => {
-  const all = await getCollection('posts');
-  const published = await getCollection('posts', { publishedOnly: true });
-  assert.ok(all.some(node => node.frontmatter.slug === '/pensieve/markdown-playground'));
-  assert.ok(!published.some(node => node.frontmatter.draft));
-  assert.equal(published.length, 4);
-  assert.ok(!(await getTagGroups()).some(tag => tag.fieldValue === 'Testing'));
-  assert.ok(
-    (await getTagGroups({ includeDrafts: true })).some(tag => tag.fieldValue === 'Testing'),
-  );
 });
 
 test('Markdown preserves raw HTML, code titles, highlighting, and external link attributes', async () => {
