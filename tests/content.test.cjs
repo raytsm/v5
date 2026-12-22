@@ -13,7 +13,8 @@ const {
 
 test('existing homepage content loads with optional CTA links and responsive images', async () => {
   const data = await getHomeData();
-  assert.equal(data.jobs.edges.length, 3);
+  assert.equal(data.jobs.edges.length, 4);
+  assert.equal(data.jobs.edges[0].node.frontmatter.company, 'Jyaba Tech');
   assert.deepEqual(
     data.featured.edges.map(({ node }) => node.frontmatter.title),
     ['Magar Kura', 'Pesha.work'],

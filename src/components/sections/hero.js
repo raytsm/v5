@@ -62,14 +62,14 @@ const Hero = () => {
 
   const one = <h1>Hi, my name is</h1>;
   const two = <h2 className="big-heading">Roshan Thapa.</h2>;
-  const three = <h3 className="big-heading">I build data Infrastucture and ML systems.</h3>;
+  const three = <h3 className="big-heading">I build data infrastructure and ML systems.</h3>;
   const four = (
     <>
       <p>
-        I’m a computer engineer specializing in Data Engineering and ML systems. Currently, I’m
-        focused on building data infrastructure and pipelines at{' '}
-        <a href="https://pesha.work/" target="_blank" rel="noreferrer">
-          Pesha.work
+        I’m a computer engineer specializing in data engineering and ML systems. Currently, I’m
+        building data pipelines and infrastructure as a Data Engineer at{' '}
+        <a href="https://jyaba.com/" target="_blank" rel="noreferrer">
+          Jyaba Tech
         </a>
         .
       </p>
