@@ -25,7 +25,9 @@ const SiteHead = ({ title, description, image }) => {
       name: site.person.worksFor.name,
       url: site.person.worksFor.url,
     },
-    sameAs: config.socialMedia.map(profile => profile.url),
+    sameAs: config.socialMedia
+      .filter(profile => profile.name.toLowerCase() !== 'twitter')
+      .map(profile => profile.url),
   };
 
   return (
